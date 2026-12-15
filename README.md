@@ -1,4 +1,4 @@
-# MeanFlow Action Heads for VLA — Pretraining
+# FLOWER VLA + MeanFlow Action Heads — Pretraining
 
 **One-step generative action heads for latency-efficient robot control.**
 
@@ -6,10 +6,23 @@ Code for the pretraining stage of the master's thesis
 *MeanFlow Action Heads for VLA: One-Step Generative Policies for Latency-Efficient Robot Control*
 (Emil Hed, KTH Royal Institute of Technology, 2026 — in collaboration with Modulai).
 
-This repository extends [FLOWER](https://www.arxiv.org/pdf/2509.04996), a compact
-(~950M parameter) Vision-Language-Action (VLA) policy, by replacing its multi-step
+The thesis takes [FLOWER](https://www.arxiv.org/pdf/2509.04996) (Reuss et al., CoRL 2025),
+a compact (~950M parameter) Vision-Language-Action (VLA) policy, replaces only its multi-step
 **Rectified Flow (RF)** action head with a single-step **Improved MeanFlow (iMF)** head,
 and pretrains both variants from scratch on the same Open X-Embodiment mix.
+
+> **Attribution.** This repository is a copy of
+> [intuitive-robots/flower_vla_pret](https://github.com/intuitive-robots/flower_vla_pret)
+> by Moritz Reuss et al. (MIT License). **The FLOWER model and codebase are the work of the
+> original authors**: the Florence-2 VLM integration, the DiT action expert, the
+> Open X-Embodiment data pipeline, and the training and evaluation framework.
+>
+> **My contribution is the action head:** the MeanFlow / Improved MeanFlow objective and
+> decoder (`flower_vla/agents/meanflower.py`), the JVP-compatible DiT blocks it needs
+> (`flower_vla/agents/networks/meanflower_transformers.py`), and their configs.
+> To run the experiments I also added supporting code (cluster and Docker setup, LIBERO
+> evaluation wrappers, logging and checkpointing changes, dataset-mix entries), with minor
+> integration edits to the original trainer. The RF baseline is the unmodified FLOWER head.
 
 | Repository | Contents |
 |---|---|
@@ -43,7 +56,7 @@ All runs are single-seed and simulation-only. Full tables, statistics and caveat
 
 ## Method
 
-The iMF head predicts an **average** velocity field over an interval, so an action
+Everything except the action head is unchanged FLOWER. The iMF head predicts an **average** velocity field over an interval, so an action
 chunk is generated in a single network evaluation (1 NFE) instead of RF's iterative
 integration (4 NFE by default).
 
@@ -239,11 +252,11 @@ The MeanFlow head follows the MeanFlow and Improved MeanFlow formulations (Geng 
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE). Original code © 2025 Moritz Reuss; modifications © 2026 Emil Hed, under the same license.
 
 ## Acknowledgments
 
-- [FLOWER VLA](https://github.com/intuitive-robots/flower_vla_pret) (Intuitive Robots Lab, KIT)
+- [FLOWER VLA](https://github.com/intuitive-robots/flower_vla_pret) by Moritz Reuss et al. (Intuitive Robots Lab, KIT): the base model and codebase of this repository
 - [Octo](https://github.com/octo-models/octo) and [OpenVLA](https://github.com/openvla/openvla)
 - [mimictest](https://github.com/EDiRobotics/mimictest) by [StarCycle](https://github.com/StarCycle)
 - [LIBERO](https://github.com/Lifelong-Robot-Learning/LIBERO) and [CALVIN](https://github.com/mees/calvin)
